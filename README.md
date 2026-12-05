@@ -235,6 +235,58 @@ Enter the number of vessels, supply each record as `ID:Name:Speed:Type`, and ent
 
 ---
 
+## How to Clone, Set Up & Run (For Other Users)
+
+Anyone cloning this repository onto a new machine (reviewers, teammates, or contributors) can get up and running in a few minutes:
+
+### 1. Check Prerequisites
+- **Git** (`git --version`)
+- **JDK 17+** (`java -version`)
+- **Apache Maven 3.9+** (`mvn -v`)
+- *(No database or external services required!)*
+
+### 2. Clone the Repository
+```bash
+# Option A: HTTPS (recommended for quick cloning)
+git clone https://github.com/ashishsrivastava1712/OceanFleet.git
+cd OceanFleet
+
+# Option B: SSH (if you have GitHub SSH keys configured)
+git clone git@github.com:ashishsrivastava1712/OceanFleet.git
+cd OceanFleet
+```
+*(If you plan to submit changes via Pull Request, click **Fork** on GitHub first and clone your forked repository URL instead.)*
+
+### 3. Switch to the Code Branch (`develop`)
+> **Important:** The default `main` branch contains only the project documentation (`README.md`). All application source code and automated tests live on the **`develop`** branch.
+
+```bash
+git fetch --all
+git checkout develop
+```
+
+### 4. Configure Your Local Machine
+No database, `.env`, or external service setup is required — this is a self-contained Java 17 Maven console application.
+
+### 5. Run Tests & Start the Application
+```bash
+# 1. Compile and run all 54 JUnit 5 unit tests
+mvn clean test
+
+# 2. Run the interactive console application
+java -cp target/classes com.oceanfleet.ui.UserInterface
+```
+**IDE Setup (IntelliJ IDEA / Eclipse / VS Code):** Import as a Maven project (`pom.xml`), select JDK 17+, and run `com.oceanfleet.ui.UserInterface`.
+
+**Verify:** Follow the console prompts to add vessels (`V001:Sea King:25.5:Cargo`) and query a Vessel ID.
+
+### 6. Common First-Time Setup Tips
+- **Don't see `src/` after cloning?** Run `git checkout develop` — you are still on the documentation-only `main` branch.
+- **Port conflict (`8080` or `5173` already in use)?** Stop the process occupying the port or override the port locally before starting.
+- **Permission error on `./mvnw` (macOS/Linux)?** Run `chmod +x mvnw` once before executing `./mvnw`.
+
+---
+
 ## How to Start the Application
 
 Follow these step-by-step instructions to start the **OceanFleet** interactive console application:
