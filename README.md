@@ -235,6 +235,51 @@ Enter the number of vessels, supply each record as `ID:Name:Speed:Type`, and ent
 
 ---
 
+## How to Start the Application
+
+Follow these step-by-step instructions to start the **OceanFleet** interactive console application:
+
+### Step 1: Clone & Switch to the Code Branch (`develop`)
+```bash
+git clone https://github.com/ashishsrivastava1712/OceanFleet.git
+cd OceanFleet
+git checkout develop
+```
+
+### Step 2: Compile the Project
+Ensure **JDK 17+** and **Apache Maven 3.9+** are installed, then compile:
+```bash
+mvn clean compile
+```
+
+### Step 3: Launch the Application
+**Option A — Run via `java` CLI:**
+```bash
+java -cp target/classes com.oceanfleet.ui.UserInterface
+```
+
+**Option B — Run via Maven Exec Plugin:**
+```bash
+mvn exec:java -Dexec.mainClass="com.oceanfleet.ui.UserInterface"
+```
+
+**Option C — From IntelliJ IDEA / Eclipse:**
+Open `src/main/java/com/oceanfleet/ui/UserInterface.java` and run the `main()` method.
+
+### Step 4: Interact with the Console Prompts
+Enter the number of vessels, colon-separated vessel entries (`id:name:speed:type`), and the Vessel ID to look up:
+```text
+Enter the number of vessels to be added
+2
+Enter vessel details
+V001:Sea King:25.5:Cargo
+V002:Ocean Star:30.0:Tanker
+Enter the Vessel Id to check speed
+V001
+```
+
+---
+
 ## Testing Instructions
 
 Run the complete JUnit 5 test suite (54 tests across 4 classes):
